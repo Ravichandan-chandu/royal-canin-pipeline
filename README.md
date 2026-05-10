@@ -1,15 +1,18 @@
-markdown# Royal Canin Supply Chain Data Pipeline
+# Supply Chain Data Pipeline - Medallion Architecture
 
-A production-grade data engineering pipeline built with PySpark, simulating a real-world pet food supply chain data platform aligned with Mars/Royal Canin's data engineering stack.
+A production-grade data engineering pipeline built with PySpark and Delta Lake, simulating a real-world supply chain data platform using a medallion architecture (Bronze, Silver, Gold layers).
 
 ## Architecture
-Raw CSV (10M rows)
-↓
-BRONZE LAYER      → Raw ingestion, Parquet storage, no transformations
-↓
-SILVER LAYER      → Deduplication, NaN handling, type casting, business columns
-↓
-GOLD LAYER        → KPI aggregation by Region and Product
+
+```
+Raw CSV (140,000 rows)
+	↓
+BRONZE LAYER    → Raw ingestion, Parquet storage, schema preservation
+	↓
+SILVER LAYER    → Deduplication, null handling, type casting, business columns
+	↓
+GOLD LAYER      → KPI aggregation by Region and Product
+```
 
 ## Data Quality Results
 
@@ -30,16 +33,15 @@ Aggregated by Region and Product:
 
 ## Tech Stack
 
-- **PySpark** — distributed data processing
-- **Pandas** — Bronze layer ingestion
-- **PyArrow** — Parquet file format
-- **Delta Lake** — medallion architecture pattern
-- **Python 3.14**
+- **PySpark** — distributed data processing across all pipeline layers
+- **Delta Lake** — medallion architecture pattern (Bronze / Silver / Gold)
+- **PyArrow** — Parquet file format for intermediate storage
+- **Python 3.12**
 
 ## Project Structure
 
 ```
-royal_canin_pipeline/
+supply_chain_pipeline/
 ├── data/
 │   ├── factory_inventory.csv
 │   └── generate_sample_data.py
@@ -74,4 +76,4 @@ python src/main.py
 
 ## Business Context
 
-Royal Canin operates a global supply chain across 50+ regions with multiple pet food product lines. This pipeline simulates ingesting raw factory inventory data, cleaning it, and producing business-ready KPIs for supply chain decision-making.
+This pipeline simulates a global manufacturing supply chain operating across 50+ regions with multiple product lines. It ingests raw factory inventory data, applies data quality rules across medallion layers, and produces aggregated KPIs ready for supply chain analytics and operational decision-making.
