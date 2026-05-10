@@ -27,3 +27,6 @@ data/gold/
 # OS files
 .DS_Store
 Thumbs.db
+#Output 
+output/
+data/factory_inventory.csv
