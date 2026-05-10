@@ -37,6 +37,8 @@ Aggregated by Region and Product:
 - **Python 3.14**
 
 ## Project Structure
+
+```
 royal_canin_pipeline/
 ├── data/
 │   ├── factory_inventory.csv
@@ -51,6 +53,7 @@ royal_canin_pipeline/
 │   └── gold/
 ├── requirements.txt
 └── README.md
+```
 
 ## How to Run
 
